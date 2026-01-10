@@ -1,0 +1,540 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* LiU Biomed Tools - Discord-Inspired Design System */
+/* Pink-tinted white background, blue/purple theme, rounded typography */
+
+@layer base {
+  :root {
+    /* Base colors - Discord-inspired with pink tint */
+    --background: 340 100% 99%;  /* Pink-tinted white */
+    --foreground: 223 8% 20%;    /* Discord dark text */
+
+    /* Card system - Soft elevation */
+    --card: 0 0% 100%;
+    --card-foreground: 223 8% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 223 8% 20%;
+
+    /* Primary - Discord blurple */
+    --primary: 235 86% 65%;       /* Discord's signature blue/purple (blurple) */
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 235 86% 60%;
+
+    /* Secondary - Subtle purple tint */
+    --secondary: 240 10% 96%;
+    --secondary-foreground: 223 8% 30%;
+
+    /* Muted - Pink-gray tints */
+    --muted: 340 25% 97%;
+    --muted-foreground: 223 6% 50%;
+
+    /* Accent - Discord green for highlights */
+    --accent: 139 47% 58%;        /* Discord green */
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive - Discord red */
+    --destructive: 359 82% 59%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & Inputs - Soft purple-gray */
+    --border: 240 8% 90%;
+    --input: 240 8% 95%;
+    --ring: 235 86% 65%;
+
+    /* Custom biomedicine colors - Discord palette */
+    --bio-purple: 235 86% 65%;    /* Blurple */
+    --bio-purple-light: 235 86% 75%;
+    --bio-blue: 212 100% 48%;     /* Discord brand blue */
+    --bio-blue-light: 212 100% 65%;
+    --bio-teal: 197 100% 48%;
+    --bio-teal-light: 197 100% 65%;
+    --bio-green: 139 47% 58%;     /* Discord green */
+    --bio-orange: 38 95% 54%;
+
+    /* Solution Mixtures Calculator colors */
+    --solution1: 212 100% 48%;
+    --solution2: 235 86% 65%;
+    --final: 38 95% 54%;
+    --powder: 139 47% 58%;
+
+    /* Discord-inspired gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(235 86% 65%) 0%, hsl(212 100% 48%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(340 100% 99%) 0%, hsl(240 40% 98%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(240 20% 99%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(139 47% 58%) 0%, hsl(197 100% 48%) 100%);
+
+    /* Softer shadows - Discord style */
+    --shadow-natural: 0 2px 10px 0 rgba(0, 0, 0, 0.08);
+    --shadow-deep: 0 8px 16px rgba(0, 0, 0, 0.15);
+    --shadow-soft: 0 1px 4px rgba(0, 0, 0, 0.04);
+    --shadow-hover: 0 4px 12px rgba(88, 101, 242, 0.15);  /* Blurple tint */
+
+    /* Spacing scale (Discord multiples of 4px) */
+    --spacing-xs: 0.5rem;      /* 8px */
+    --spacing-sm: 0.75rem;     /* 12px */
+    --spacing-md: 1rem;        /* 16px */
+    --spacing-lg: 1.5rem;      /* 24px */
+    --spacing-xl: 2rem;        /* 32px */
+    --spacing-2xl: 3rem;       /* 48px */
+    --spacing-3xl: 4rem;       /* 64px */
+
+    /* Border radius - Discord's rounded style */
+    --radius-sm: 0.25rem;      /* 4px */
+    --radius: 0.5rem;          /* 8px */
+    --radius-lg: 0.75rem;      /* 12px */
+    --radius-xl: 1rem;         /* 16px */
+    --radius-full: 9999px;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+/* Utility Classes */
+@layer utilities {
+  /* Add custom utility classes here if needed */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', 'Segoe UI', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  /* Optimized focus styles for accessibility */
+  *:focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Modern Typography Scale */
+  .heading-xl {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .heading-lg {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .heading-md {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    line-height: 1.3;
+    font-weight: 600;
+  }
+
+  .heading-sm {
+    font-size: clamp(1.25rem, 2.5vw, 1.875rem);
+    line-height: 1.4;
+    font-weight: 600;
+  }
+
+  .body-lg {
+    font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+    line-height: 1.6;
+  }
+
+  .body-md {
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    line-height: 1.6;
+  }
+
+  .body-sm {
+    font-size: clamp(0.875rem, 1vw, 1rem);
+    line-height: 1.5;
+  }
+
+  .caption {
+    font-size: clamp(0.75rem, 0.9vw, 0.875rem);
+    line-height: 1.4;
+    color: hsl(var(--muted-foreground));
+  }
+
+  /* Legacy dynamic classes for backwards compatibility */
+  .dynamic-title { @apply heading-xl; }
+  .dynamic-subtitle { @apply body-lg; }
+  .dynamic-heading { @apply heading-md; }
+  .dynamic-body { @apply body-md; }
+  .dynamic-text { @apply body-sm; }
+  .dynamic-small { @apply body-sm; }
+  .dynamic-caption { @apply caption; }
+  .dynamic-medium { @apply body-lg; }
+
+  .dynamic-nav {
+    font-size: clamp(0.875rem, 1vw, 1rem);
+    line-height: 1.4;
+    font-weight: 500;
+  }
+
+  .dynamic-button {
+    padding: clamp(0.625rem, 1vw, 0.875rem) clamp(1.25rem, 2vw, 1.75rem);
+    height: auto;
+    border-radius: var(--radius-full);
+    font-weight: 500;
+  }
+}
+
+/* Caros Regular Font */
+@font-face {
+  font-family: 'Caros Regular';
+  src: url('/fonts/cretype  Caros.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Greek-Freak Font for Lucky Wheel */
+@font-face {
+  font-family: 'Greek-Freak';
+  src: url('/fonts/Greek-Freak.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer utilities {
+  /* Tarot App Styles */
+  .tarot-app {
+    /* Mystical Tarot App Design System - All colors MUST be HSL */
+    --background: 261 40% 8%;
+    --foreground: 45 100% 85%;
+
+    /* Card System */
+    --card: 261 20% 12%;
+    --card-foreground: 45 80% 90%;
+
+    /* Interactive Elements */
+    --popover: 261 30% 10%;
+    --popover-foreground: 45 80% 90%;
+
+    /* Primary - Mystical Purple */
+    --primary: 280 60% 50%;
+    --primary-foreground: 45 100% 95%;
+    --primary-glow: 280 80% 70%;
+
+    /* Secondary - Cosmic Teal */
+    --secondary: 180 50% 40%;
+    --secondary-foreground: 45 100% 95%;
+    --secondary-glow: 180 70% 60%;
+
+    /* Muted Elements */
+    --muted: 261 20% 18%;
+    --muted-foreground: 45 40% 70%;
+
+    /* Accent - Iridescent Gold */
+    --accent: 45 80% 60%;
+    --accent-foreground: 261 40% 15%;
+    --accent-glow: 45 100% 75%;
+
+    /* Destructive */
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 45 100% 95%;
+
+    /* Borders & Inputs */
+    --border: 261 30% 20%;
+    --input: 261 25% 15%;
+    --ring: 280 60% 50%;
+
+    /* Layout */
+    --radius: 0.75rem;
+
+    /* Magical Gradients */
+    --gradient-cosmic: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 50%, hsl(var(--accent)) 100%);
+    --gradient-aurora: linear-gradient(45deg, hsl(280 60% 30%) 0%, hsl(200 70% 40%) 30%, hsl(320 50% 45%) 70%, hsl(45 80% 60%) 100%);
+    --gradient-nebula: radial-gradient(ellipse at center, hsl(280 40% 20%) 0%, hsl(261 40% 8%) 70%);
+    --gradient-shimmer: linear-gradient(90deg, transparent 0%, hsl(var(--accent-glow) / 0.3) 50%, transparent 100%);
+
+    /* Mystical Shadows */
+    --shadow-glow: 0 0 30px hsl(var(--primary-glow) / 0.4);
+    --shadow-aurora: 0 10px 40px hsl(var(--accent) / 0.2);
+    --shadow-cosmic: 0 20px 60px hsl(var(--primary) / 0.3);
+
+    /* Animations */
+    --transition-mystical: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-shimmer: all 0.3s ease-in-out;
+  }
+
+  /* Mystical Typography */
+  .tarot-app .font-mystical {
+    font-family: 'Cinzel Decorative', serif;
+  }
+
+  /* Magical Animation Classes */
+  .tarot-app .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tarot-app .shimmer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-shimmer);
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+
+  .tarot-app .levitate {
+    animation: levitate 4s ease-in-out infinite;
+  }
+
+  @keyframes levitate {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+  }
+
+  .tarot-app .card-flip {
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    perspective: 1000px;
+  }
+
+  .tarot-app .card-flip.flipped {
+    transform: rotateY(180deg);
+  }
+
+  .tarot-app .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .tarot-app .glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .tarot-app .aurora-glow {
+    box-shadow: var(--shadow-aurora);
+  }
+
+  .tarot-app .cosmic-glow {
+    box-shadow: var(--shadow-cosmic);
+  }
+
+  .tarot-app .particles {
+    position: absolute;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .tarot-app .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: hsl(var(--accent-glow));
+    border-radius: 50%;
+    animation: float 3s ease-in-out infinite;
+    opacity: 0.7;
+  }
+
+  @keyframes float {
+    0%, 100% { 
+      transform: translateY(0px) translateX(0px) scale(1);
+      opacity: 0.7;
+    }
+    33% { 
+      transform: translateY(-20px) translateX(10px) scale(1.2);
+      opacity: 1;
+    }
+    66% { 
+      transform: translateY(-10px) translateX(-5px) scale(0.8);
+      opacity: 0.5;
+    }
+  }
+
+  /* Tarot-specific background gradients */
+  .tarot-app .bg-gradient-cosmic {
+    background: var(--gradient-cosmic);
+  }
+
+  .tarot-app .bg-gradient-aurora {
+    background: var(--gradient-aurora);
+  }
+
+  .tarot-app .bg-gradient-nebula {
+    background: var(--gradient-nebula);
+  }
+
+  .tarot-app .bg-gradient-shimmer {
+    background: var(--gradient-shimmer);
+  }
+
+  /* Tarot-specific text colors */
+  .tarot-app .text-accent-glow {
+    color: hsl(var(--accent-glow));
+  }
+
+  .tarot-app .text-primary-glow {
+    color: hsl(var(--primary-glow));
+  }
+
+  .tarot-app .text-secondary-glow {
+    color: hsl(var(--secondary-glow));
+  }
+
+  /* Modern Button Styles */
+  .btn-primary {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    border-radius: var(--radius-full);
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+    box-shadow: none;
+    will-change: transform, box-shadow;
+  }
+
+  .btn-primary:hover {
+    background: hsl(var(--primary-hover));
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-secondary {
+    background: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
+    border-radius: var(--radius-full);
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid hsl(var(--border));
+    will-change: transform, box-shadow;
+  }
+
+  .btn-secondary:hover {
+    background: hsl(var(--muted));
+    box-shadow: var(--shadow-soft);
+  }
+
+  .btn-secondary:active {
+    transform: scale(0.98);
+  }
+
+  /* Modern Card Styles */
+  .card-modern {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, box-shadow;
+  }
+
+  .card-modern:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  .card-modern:active {
+    transform: translateY(-1px);
+  }
+
+  /* Section Spacing */
+  .section-spacing {
+    padding: var(--spacing-3xl) var(--spacing-lg);
+  }
+
+  @media (max-width: 768px) {
+    .section-spacing {
+      padding: var(--spacing-xl) var(--spacing-md);
+    }
+  }
+
+  /* Clean Container */
+  .container-modern {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+  }
+}
+
+/* Accessibility: Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
