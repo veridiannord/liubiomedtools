@@ -1,1 +1,4 @@
+# Cloudflare Pages - SPA Routing Configuration
+# This ensures React Router works correctly
+
 /*    /index.html   200

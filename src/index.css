@@ -7,8 +7,8 @@
 
 @layer base {
   :root {
-    /* Base colors - Discord-inspired with pink tint */
-    --background: 340 100% 99%;  /* Pink-tinted white */
+    /* Base colors - Discord-inspired with light purple/lilac tint */
+    --background: 260 60% 98%;   /* Light purple/lilac tinted white */
     --foreground: 223 8% 20%;    /* Discord dark text */
 
     /* Card system - Soft elevation */
@@ -27,8 +27,8 @@
     --secondary: 240 10% 96%;
     --secondary-foreground: 223 8% 30%;
 
-    /* Muted - Pink-gray tints */
-    --muted: 340 25% 97%;
+    /* Muted - Light purple-gray tints */
+    --muted: 260 30% 96%;
     --muted-foreground: 223 6% 50%;
 
     /* Accent - Discord green for highlights */
@@ -39,9 +39,9 @@
     --destructive: 359 82% 59%;
     --destructive-foreground: 0 0% 100%;
 
-    /* Borders & Inputs - Soft purple-gray */
-    --border: 240 8% 90%;
-    --input: 240 8% 95%;
+    /* Borders & Inputs - Soft lilac-gray */
+    --border: 260 15% 92%;
+    --input: 260 20% 95%;
     --ring: 235 86% 65%;
 
     /* Custom biomedicine colors - Discord palette */
@@ -53,6 +53,7 @@
     --bio-teal-light: 197 100% 65%;
     --bio-green: 139 47% 58%;     /* Discord green */
     --bio-orange: 38 95% 54%;
+    --bio-pink: 320 70% 75%;      /* Soft pink for multi-step */
 
     /* Solution Mixtures Calculator colors */
     --solution1: 212 100% 48%;
@@ -60,10 +61,11 @@
     --final: 38 95% 54%;
     --powder: 139 47% 58%;
 
-    /* Discord-inspired gradients */
+    /* Discord-inspired gradients with lilac tint */
     --gradient-primary: linear-gradient(135deg, hsl(235 86% 65%) 0%, hsl(212 100% 48%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(340 100% 99%) 0%, hsl(240 40% 98%) 100%);
-    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(240 20% 99%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(280 70% 70%) 0%, hsl(260 60% 75%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(260 60% 98%) 0%, hsl(240 40% 97%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(260 30% 98%) 100%);
     --gradient-accent: linear-gradient(135deg, hsl(139 47% 58%) 0%, hsl(197 100% 48%) 100%);
 
     /* Softer shadows - Discord style */
