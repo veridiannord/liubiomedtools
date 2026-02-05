@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Send } from "lucide-react";
+import { Send, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -17,6 +17,7 @@ const ContactPage = () => {
   });
   const [selectedCategory, setSelectedCategory] = useState<string>('');
   const [selectedTool, setSelectedTool] = useState<string>('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -31,29 +32,52 @@ const ContactPage = () => {
     setSelectedCategory(category);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Here you would typically send the form data to your backend
-    console.log('Form submitted:', { 
-      ...formData, 
-      category: selectedCategory,
-      tool: selectedTool 
-    });
-    
-    toast({
-      title: "Message sent!",
-      description: "We'll get back to you as soon as possible.",
-    });
-    
-    // Reset form
-    setFormData({
-      name: '',
-      email: '',
-      website: '',
-      message: ''
-    });
-    setSelectedCategory('');
-    setSelectedTool('');
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('/api/feedback', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          category: selectedCategory || 'General',
+          message: formData.message,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to send feedback');
+      }
+
+      toast({
+        title: "Message sent!",
+        description: "We'll get back to you as soon as possible.",
+      });
+
+      // Reset form
+      setFormData({
+        name: '',
+        email: '',
+        website: '',
+        message: ''
+      });
+      setSelectedCategory('');
+      setSelectedTool('');
+    } catch (error) {
+      console.error('Error sending feedback:', error);
+      toast({
+        title: "Failed to send message",
+        description: "Please try again later or contact us through another channel.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -139,10 +163,20 @@ const ContactPage = () => {
 
               <Button
                 type="submit"
-                className="w-full bg-primary hover:bg-primary/90 text-white rounded-full py-2.5"
+                disabled={isSubmitting}
+                className="w-full bg-primary hover:bg-primary/90 text-white rounded-full py-2.5 disabled:opacity-50"
               >
-                <Send className="w-4 h-4 mr-2" />
-                Send
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Sending...
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-4 h-4 mr-2" />
+                    Send
+                  </>
+                )}
               </Button>
             </form>
           </div>
