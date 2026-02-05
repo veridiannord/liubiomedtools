@@ -2900,69 +2900,76 @@ function PlatePlanner() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 px-4 md:px-6 lg:px-8">
-      <div 
-        className="min-h-screen bg-gray-100 p-4 md:p-6 lg:p-8"
+    <div className="min-h-screen bg-gray-100 px-2 sm:px-4 md:px-6 lg:px-8">
+      <div
+        className="min-h-screen bg-gray-100 p-2 sm:p-4 md:p-6 lg:p-8"
         style={{ overflow: 'visible' }}
         onDragStart={(e) => e.preventDefault()}
       >
         <div className="max-w-[1400px] mx-auto">
-          <div className="bg-white rounded-lg shadow-lg p-4 md:p-6">
-            <div className="relative flex items-center mb-6">
-              <div className="flex items-center gap-4">
-                <Beaker className="w-8 h-8 text-blue-600" />
-                <h1 className="text-2xl font-bold text-gray-800">Plate Planner</h1>
-              </div>
-              
-              {/* Plate Type Toggle - only show in main view, centered across full width */}
-              {viewMode === 'main' && (
-                <div className="absolute left-1/2 transform -translate-x-1/2 ml-5 flex bg-gray-100 rounded-lg p-1">
-                  <button
-                    onClick={() => setSelectedPlateType('24 Well')}
-                    className={`px-6 py-2 rounded-md text-sm font-medium transition-colors ${
-                      selectedPlateType === '24 Well'
-                        ? 'bg-white text-gray-900 shadow-sm'
-                        : 'text-gray-600 hover:text-gray-900'
-                    }`}
-                  >
-                    24 Well
-                  </button>
-                  <button
-                    onClick={() => setSelectedPlateType('96 Well')}
-                    className={`px-6 py-2 rounded-md text-sm font-medium transition-colors ${
-                      selectedPlateType === '96 Well'
-                        ? 'bg-white text-gray-900 shadow-sm'
-                        : 'text-gray-600 hover:text-gray-900'
-                    }`}
-                  >
-                    96 Well
-                  </button>
-                  <button
-                    onClick={() => setSelectedPlateType('384 Well')}
-                    className={`px-6 py-2 rounded-md text-sm font-medium transition-colors ${
-                      selectedPlateType === '384 Well'
-                        ? 'bg-white text-gray-900 shadow-sm'
-                        : 'text-gray-600 hover:text-gray-900'
-                    }`}
-                  >
-                    384 Well
-                  </button>
+          <div className="bg-white rounded-lg shadow-lg p-3 sm:p-4 md:p-6">
+            {/* Header Section - Responsive */}
+            <div className="flex flex-col gap-4 mb-6">
+              {/* Title Row */}
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2 sm:gap-4">
+                  <Beaker className="w-6 h-6 sm:w-8 sm:h-8 text-blue-600" />
+                  <h1 className="text-lg sm:text-2xl font-bold text-gray-800">Plate Planner</h1>
                 </div>
-              )}
 
-              {viewMode !== 'main' && (
-                <button
-                  onClick={handleBackToMain}
-                  className="ml-auto flex items-center gap-2 px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700 transition-colors"
-                >
-                  <ArrowLeft className="w-4 h-4" />
-                  Back to Main Table
-                </button>
+                {viewMode !== 'main' && (
+                  <button
+                    onClick={handleBackToMain}
+                    className="flex items-center gap-1 sm:gap-2 px-2 sm:px-4 py-1.5 sm:py-2 bg-gray-600 text-white rounded hover:bg-gray-700 transition-colors text-xs sm:text-sm"
+                  >
+                    <ArrowLeft className="w-3 h-3 sm:w-4 sm:h-4" />
+                    <span className="hidden xs:inline">Back to Main</span>
+                    <span className="xs:hidden">Back</span>
+                  </button>
+                )}
+              </div>
+
+              {/* Plate Type Toggle - Responsive */}
+              {viewMode === 'main' && (
+                <div className="flex justify-center">
+                  <div className="flex bg-gray-100 rounded-lg p-1 w-full sm:w-auto">
+                    <button
+                      onClick={() => setSelectedPlateType('24 Well')}
+                      className={`flex-1 sm:flex-none px-3 sm:px-6 py-1.5 sm:py-2 rounded-md text-xs sm:text-sm font-medium transition-colors ${
+                        selectedPlateType === '24 Well'
+                          ? 'bg-white text-gray-900 shadow-sm'
+                          : 'text-gray-600 hover:text-gray-900'
+                      }`}
+                    >
+                      24 Well
+                    </button>
+                    <button
+                      onClick={() => setSelectedPlateType('96 Well')}
+                      className={`flex-1 sm:flex-none px-3 sm:px-6 py-1.5 sm:py-2 rounded-md text-xs sm:text-sm font-medium transition-colors ${
+                        selectedPlateType === '96 Well'
+                          ? 'bg-white text-gray-900 shadow-sm'
+                          : 'text-gray-600 hover:text-gray-900'
+                      }`}
+                    >
+                      96 Well
+                    </button>
+                    <button
+                      onClick={() => setSelectedPlateType('384 Well')}
+                      className={`flex-1 sm:flex-none px-3 sm:px-6 py-1.5 sm:py-2 rounded-md text-xs sm:text-sm font-medium transition-colors ${
+                        selectedPlateType === '384 Well'
+                          ? 'bg-white text-gray-900 shadow-sm'
+                          : 'text-gray-600 hover:text-gray-900'
+                      }`}
+                    >
+                      384 Well
+                    </button>
+                  </div>
+                </div>
               )}
             </div>
 
             {viewMode === 'main' && (
-              <div className="mb-6 flex gap-8">
+              <div className="mb-6 flex flex-col sm:flex-row gap-4 sm:gap-8">
                 <div className="flex-1">
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
@@ -3098,29 +3105,31 @@ function PlatePlanner() {
             )}
 
             <div className="flex flex-col lg:flex-row gap-4 lg:gap-8">
-              <div className="flex-1" data-table-section="true">
-                <div className="">
+              {/* Plate Table Section - with horizontal scroll on mobile for 384-well plates */}
+              <div className="flex-1 min-w-0" data-table-section="true">
+                <div className="overflow-x-auto -mx-2 px-2 sm:mx-0 sm:px-0">
                   {renderPlateTable()}
                 </div>
               </div>
 
-              <div className="w-full lg:w-80 space-y-6" data-legend-section="true">
+              {/* Sidebar - Full width on mobile, fixed width on desktop */}
+              <div className="w-full lg:w-80 lg:flex-shrink-0 space-y-4 sm:space-y-6" data-legend-section="true">
                 {/* Toggle between Input Section and Legend - only show for main view */}
                 {viewMode === 'main' && (
                   <div className="flex bg-gray-100 rounded-lg p-1" data-legend-toggles="true">
                     <button
                       onClick={() => setShowInputSection(true)}
-                      className={`flex-1 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                      className={`flex-1 px-2 sm:px-3 py-2 rounded-md text-xs sm:text-sm font-medium transition-colors ${
                         showInputSection
                           ? 'bg-white text-gray-900 shadow-sm'
                           : 'text-gray-600 hover:text-gray-900'
                       }`}
                     >
-                      Input Section
+                      Input
                     </button>
                     <button
                       onClick={() => setShowInputSection(false)}
-                      className={`flex-1 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                      className={`flex-1 px-2 sm:px-3 py-2 rounded-md text-xs sm:text-sm font-medium transition-colors ${
                         !showInputSection
                           ? 'bg-white text-gray-900 shadow-sm'
                           : 'text-gray-600 hover:text-gray-900'
@@ -3468,47 +3477,47 @@ function PlatePlanner() {
                     )}
 
                     {/* Export Buttons Grid */}
-                    <div className="mt-6 pt-4 border-t border-gray-200">
+                    <div className="mt-4 sm:mt-6 pt-4 border-t border-gray-200">
                       <h3 className="text-sm font-medium text-gray-700 mb-3">Export Options</h3>
                       <div className="grid grid-cols-2 gap-2">
                         {/* Top Left: Export PNG with table and legend */}
                         <button
                           onClick={() => exportToPNGFull(selectedPlateType)}
-                          className="flex items-center justify-center gap-2 px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors text-sm font-semibold"
+                          className="flex items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors text-xs sm:text-sm font-semibold"
                           title="Export PNG with table and legend"
                         >
-                          <Download className="w-4 h-4" />
-                          <span>PNG Full</span>
+                          <Download className="w-3 h-3 sm:w-4 sm:h-4 flex-shrink-0" />
+                          <span className="truncate">PNG Full</span>
                         </button>
-                        
+
                         {/* Top Right: Export just table PNG */}
                         <button
                           onClick={() => exportToPNG(selectedPlateType)}
-                          className="flex items-center justify-center gap-2 px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors text-sm font-semibold"
+                          className="flex items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors text-xs sm:text-sm font-semibold"
                           title="Export PNG of table only"
                         >
-                          <Image className="w-4 h-4" />
-                          <span>PNG Table</span>
+                          <Image className="w-3 h-3 sm:w-4 sm:h-4 flex-shrink-0" />
+                          <span className="truncate">PNG Table</span>
                         </button>
-                        
-                        {/* Bottom Left: Export CSV */}
+
+                        {/* Bottom Left: Export PDF */}
                         <button
                           onClick={() => exportToPDF(selectedPlateType)}
-                          className="flex items-center justify-center gap-2 px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors text-sm font-semibold"
+                          className="flex items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors text-xs sm:text-sm font-semibold"
                           title="Export PDF with table and legend"
                         >
-                          <FileText className="w-4 h-4" />
-                          <span>PDF Full</span>
+                          <FileText className="w-3 h-3 sm:w-4 sm:h-4 flex-shrink-0" />
+                          <span className="truncate">PDF Full</span>
                         </button>
-                        
+
                         {/* Bottom Right: Export XLSX */}
                         <button
                           onClick={() => exportToXLSX(plateData, selectedPlateType, currentRows, currentCols)}
-                          className="flex items-center justify-center gap-2 px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors text-sm font-semibold"
+                          className="flex items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors text-xs sm:text-sm font-semibold"
                           title="Export XLSX file"
                         >
-                          <FileSpreadsheet className="w-4 h-4" />
-                          <span>XLSX</span>
+                          <FileSpreadsheet className="w-3 h-3 sm:w-4 sm:h-4 flex-shrink-0" />
+                          <span className="truncate">XLSX</span>
                         </button>
                       </div>
                     </div>
