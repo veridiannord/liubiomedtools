@@ -21,18 +21,11 @@ export interface AIInterpretationResponse {
 
 export const getAIInterpretation = async (request: AIInterpretationRequest): Promise<AIInterpretationResponse> => {
   try {
-    console.log('Calling AI interpretation function with:', {
-      question: request.question,
-      cardName: request.card.name,
-      isReversed: request.isReversed
-    });
-
     const { data, error } = await supabase.functions.invoke('ai-interpretation', {
       body: request
     });
 
     if (error) {
-      console.error('Supabase function error:', error);
       throw new Error(`AI interpretation failed: ${error.message}`);
     }
 
@@ -45,9 +38,8 @@ export const getAIInterpretation = async (request: AIInterpretationRequest): Pro
       usage: data.usage || { promptTokens: 0, completionTokens: 0, totalTokens: 0 },
       costUSD: data.costUSD || 0
     };
-    
+
   } catch (error) {
-    console.error('AI interpretation error:', error);
     throw new Error('Failed to get AI interpretation. Please try again.');
   }
 };
