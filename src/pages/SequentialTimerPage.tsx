@@ -650,7 +650,6 @@ const useWakeLock = () => {
 
   const requestWakeLock = React.useCallback(async () => {
     if (!isWakeLockSupported) {
-      console.log('Wake Lock API is not supported in this browser');
       return false;
     }
 
